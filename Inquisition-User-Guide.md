@@ -92,3 +92,10 @@ Application logs:
 ```
 
 **NOTE:** As of this writing, a test run will read in, process, and send to the database, one log poll (of the entire target log file) before quitting.
+
+# Exiting Inquisition
+Since Inquisition forks itself into a separate parsing stream shortly after startup, the best way to close Inquisition is to use the `killall` command in Linux:
+```
+killall inquisition.py
+```
+There's currently an enhancement open to add application management tools for Inquisition on systemd and sysvinit-based systems. See [Issue #30](https://github.com/magneticstain/Inquisition/issues/30).
