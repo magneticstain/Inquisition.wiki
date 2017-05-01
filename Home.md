@@ -3,6 +3,7 @@ Welcome to the Inquisition wiki! Here you'll find documentation for helping mana
 
 # Guides
 * [[Installing Inquisition Suite]]
+* [[Inquisition User Guide]]
 
 # Manuals
 
