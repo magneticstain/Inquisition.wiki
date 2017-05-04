@@ -46,3 +46,5 @@ Run the installation script and follow the prompts:
 ```bash
 root@localhost ~/InquisitionFiles/install/ $ ./install.sh
 ```
+
+This script will create all necessary directories, copy over application files, and initialize the Inquisition database. **NOTE: this script creates a service account for Inquisition in MySQL called 'inquisition' and is set with a blank password by default. You can follow [this guide here from Oracle](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html) showing how to reset it to a stronger password.**
