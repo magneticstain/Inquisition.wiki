@@ -156,6 +156,8 @@ Within each parser, there's a template store which the parser will run each log 
 
 After a log gets picked up from the log file by Pygtail, that log is then stripped of extraneous whitespace at the beginning and end of the log. After that, it's sent for parsing by putting it through a set of templates. These templates use a given regex value to extract a string from the log, which is then associated with a predefined field. Performing parsing this way allows extra modularity when configuring parsing, leading to less data and better performance.
 
+Anatomize.py uses the `re` engine built-in to Python. More info on that can be found [here in the official python docs](https://docs.python.org/3/library/re.html).
+
 After the field is parsed, it's stored in a bucket with other parsed fields from the given log. This bucked is then dumped to the log database for persistent storage.
 
 # Log Storage
