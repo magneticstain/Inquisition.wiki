@@ -73,7 +73,7 @@ stateTrackingWaitNumLogs = 5
 ```
 |Section|Option|Summary|
 |-------|------|---------------|
-|**state_tracking**|`enableHazyStateTracking`|If set to true, it enables a feature called "[hazy state tracking]()" (default: 0 [F])|
+|**state_tracking**|`enableHazyStateTracking`|If set to true, it enables a feature called "[hazy state tracking](https://github.com/magneticstain/Inquisition/wiki/Anatomize.py-Technical-Manual#hazy-state-tracking)" (default: 0 [F])|
 |**state_tracking**|`stateTrackingWaitNumLogs`|If hazy state tracking is enabled, this is the amount of logs Anatomize.py will wait before updating the offset file (default: 5)|
 
 ## Stats
