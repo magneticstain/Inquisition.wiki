@@ -7,6 +7,8 @@ Anatomize has multiple configuration options that it can utilize.
 ## Databases
 Anatomize.py uses two databases: [MySQL](https://en.wikipedia.org/wiki/MySQL) and [Redis](https://en.wikipedia.org/wiki/Redis). All of the configuration and other static data that Anatomize.py uses is stored in MySQL while Redis is used for stats and logs due to its high speed.
 
+**NOTE**: for the purpose of this document and the general nomenclature if Inquisition's architecture, we can refer to the MySQL db and the Redis db as the Inquisition db and the log db, respectively.
+
 To configure the settings for those, we can use this example:
 ```
 [mysql_database]
@@ -85,7 +87,121 @@ keepPersistentStats = 1
 |**stats**|`keepPersistentStats`|If set to true, store stat data in the log db for easy and persistent access. More info on the stats DB can be found [here in the database schema summary page](). (default: 1 [T])|
 
 # Parsers
+After Anatomize.py has read in its configuration options, it will then begin starting its parsers. The configuration for parsers lives in the Inquisition database, within the `Parsers` table:
+```
++-------------+--------------+------+-----+---------+----------------+
+| Field       | Type         | Null | Key | Default | Extra          |
++-------------+--------------+------+-----+---------+----------------+
+| parser_id   | int(11)      | NO   | PRI | NULL    | auto_increment |
+| parser_name | varchar(100) | NO   |     | NULL    |                |
+| parser_log  | varchar(100) | NO   |     | NULL    |                |
+| created     | datetime     | YES  |     | NULL    |                |
+| updated     | datetime     | YES  |     | NULL    |                |
+| status      | tinyint(1)   | NO   |     | 0       |                |
++-------------+--------------+------+-----+---------+----------------+
+```
+|Field|Summary|
+|-----|-------|
+|**parser_id**|Unique ID assigned to each parser|
+|**parser_name**|General name of parser|
+|**parser_log**|Log file for the parser to monitor and read in from|
+|**created**|Date and time parser was created|
+|**updated**|Date and time the last time a setting for a particular parser was changed|
+|**status**|Flag denoting whether the parser is enabled or not;0 = Disabled && 1 = Enabled|
+
+Anatomize.py forks each one off individually, with its own respective templates/misc. data.
+```
+josh     24910  0.0  0.0  65976 15440 pts/4    S    17:24   0:00 /usr/bin/python3 ./inquisition.py -c conf/dev.cfg
+josh     24911  0.0  0.0  65976 15332 pts/4    S    17:24   0:00 /usr/bin/python3 ./inquisition.py -c conf/dev.cfg
+josh     24912  0.0  0.0  65976 15204 pts/4    S    17:24   0:00 /usr/bin/python3 ./inquisition.py -c conf/dev.cfg
+```
+
+## Log Polling
+Parsers will begin polling logs shortly after reading in their configurations and metadata. Anatomize.py uses [a Python library called Pygtail](https://github.com/bgreenlee/pygtail). This library is great at tailing text files, keeping track of where it's reading all along the way (or most of the time along the way, if hazy state tracking is enabled).
+
+### State Tracking
+When updating its state, each parser will update an offset file with two values: the inode of the file being tracked and the offset from the beginning of the file, in bytes. This offset file is stored in `/opt/inquisition/tmp/` with the naming conventon of `${PARSER_ID}_${PARSER_NAME}.offset`.
+
+Ex.:
+```
+jimmy1 ~ # mysql inquisition -e "select parser_log from Parsers where parser_id = 2"
++--------------------------------------------------+
+| parser_log                                       |
++--------------------------------------------------+
+| /var/log/inquisition/test_logs/apache_access.log |
++--------------------------------------------------+
+jimmy1 ~ # cat /opt/inquisition/tmp/2_fake_apache_logs.offset 
+19142269
+47240174
+jimmy1 ~ # mysql inquisition -e "select parser_log from Parsers where parser_id = 2"
++--------------------------------------------------+
+| parser_log                                       |
++--------------------------------------------------+
+| /var/log/inquisition/test_logs/apache_access.log |
++--------------------------------------------------+
+jimmy1 ~ # ls -li /var/log/inquisition/test_logs/apache_access.log 
+19142269 -rw-r--r-- 1 josh josh 47240174 Apr 30 11:11 /var/log/inquisition/test_logs/apache_access.log
+jimmy1 ~ # 
+```
+
+These files are written to (or automatically generated if they don't exist) after every log read in by a parser, *except* if hazy state tracking is enabled.
+
+### Hazy State Tracking
+Anatomize.py offers a feature called **hazy state tracking**. What this entails is adjusting the parsing engine to update the offset file every *X* logs read instead of after every log.
+
+Enabling this setting lowers the overall amount of I/O a parser uses since it only has to make a write to disk *N / X* times instead of *N*. In a lot of cases, secondary storage is the bottleneck users will see Inquisition hit first, so turning this can increase the overall speed of Anatomize.py. This is especially true with server utilizing non-flash storage.
 
 # Field Templates
+Within each parser, there's a template store which the parser will run each log through during processing. 
+
+After a log gets picked up from the log file by Pygtail, that log is then stripped of extraneous whitespace at the beginning and end of the log. After that, it's sent for parsing by putting it through a set of templates. These templates use a given regex value to extract a string from the log, which is then associated with a predefined field. Performing parsing this way allows extra modularity when configuring parsing, leading to less data and better performance.
+
+After the field is parsed, it's stored in a bucket with other parsed fields from the given log. This bucked is then dumped to the log database for persistent storage.
 
 # Log Storage
+Logs are stored in a Redis database for quick insertion and retrieval; key characteristics to have when parsing large amounts of data.
+
+After a parser finishes sending a log through its template store, and has filled it's field bucket, the values in that bucket are then grouped together and inserted into the log database.
+```
+127.0.0.1:6379> keys log:*
+ 1) "log:2_fake_apache_logs:2433638"
+ 2) "log:2_fake_apache_logs:2433641"
+ 3) "log:2_fake_apache_logs:2433636"
+ 4) "log:2_fake_apache_logs:2433639"
+ 5) "log:2_fake_apache_logs:2433642"
+ 6) "log:2_fake_apache_logs:2433643"
+ 7) "log:2_fake_apache_logs:2433644"
+ 8) "log:2_fake_apache_logs:2433637"
+ 9) "log:2_fake_apache_logs:2433635"
+10) "log:2_fake_apache_logs:2433640"
+127.0.0.1:6379> hgetall log:2_fake_apache_logs:2433635
+ 1) "http_user_agent"
+ 2) "\"Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_6; rv:1.9.6.20) Gecko/2016-10-19 14:11:31 Firefox/3.6.12\""
+ 3) "timestamp"
+ 4) "[04/May/2017:18:20:09 -0400]"
+ 5) "http_referrer"
+ 6) "\"http://www.smith.org/\""
+ 7) "http_request"
+ 8) "\"GET /wp-content HTTP/1.0\" 200"
+ 9) "src_ip"
+10) "64.10.194.183"
+127.0.0.1:6379>
+```
+
+The logs are set with a TTL, equal to the `logTTL` setting in the config file.
+
+`main.cfg`:
+```
+logTTL = 30
+```
+
+Log DB:
+```
+127.0.0.1:6379> ttl log:2_fake_apache_logs:2433653
+(integer) 20
+127.0.0.1:6379> ttl log:2_fake_apache_logs:2433653
+(integer) 15
+127.0.0.1:6379> 
+```
+
+Once the logs are in the log db, Destiny.py will then sweep in and start analysis.
