@@ -37,20 +37,20 @@ To install the required software, you can follow the instructions below. These i
 #### Python
 Installing the required python plugins is easy with pip:
 ```bash
-root@localhost ~ $ pip3 install -r requirements.txt
+root@localhost ~ $ pip3 install -r ~/Inquisition/requirements.txt
 ```
 
 # Install Inquisition Itself
 To install the Inquisition software, perform the following.
 
-CD to the install directory:
+CD to the root directory for the application:
 ```bash
-root@localhost ~ $ cd ~/InquisitionFiles/install/
+root@localhost ~ $ cd ~/Inquisition/
 ```
 
 Run the installation script and follow the prompts:
 ```bash
-root@localhost ~/InquisitionFiles/install/ $ ./install.sh
+root@localhost ~/Inquisition/ $ ./install/install.sh
 ```
 
 This script will create all necessary directories, copy over application files, and initialize the Inquisition database. **NOTE: this script creates a service account for Inquisition in MySQL called 'inquisition' and is set with a blank password by default. You can follow [this guide here from Oracle](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html) showing how to reset it to a stronger password.**
