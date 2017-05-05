@@ -6,6 +6,7 @@ Welcome to the Inquisition wiki! Here you'll find documentation for helping mana
 * [[Inquisition User Guide]]
 
 # Manuals
+* [[Anatomize.py Technical Manual]]
 
 # Reports
 
