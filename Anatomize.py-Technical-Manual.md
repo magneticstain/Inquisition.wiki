@@ -40,13 +40,15 @@ logFile = /var/log/inquisition/app.log
 logLvl = INFO
 logFormat = %(asctime)s [ %(levelname)s ] [ %(name)s ] %(message)s
 enableMetricsMode = 0
+printMatchValues = 0
 ```
 |Section|Option|Summary|
 |-------|------|---------------|
 |**logging**|`logFile`| Filename to write application logs to.|
 |**logging**|`logLvl`| Minimum level of logging to write to disk. For example, a setting of 'ERROR' will write logs with a severity level of ERROR and CRITICAL. (DEBUG|INFO|WARNING|ERROR|CRITICAL) (default: INFO)|
 |**logging**|`logFormat`| Formatting of logs being written. More info on formatting syntax can be found in [the documentation for the logging library in Python](https://docs.python.org/3/library/logging.html#logging.Formatter) (default: `%(asctime)s [ %(levelname)s ] [ %(name)s ] %(message)s`|
-|**logging**|`enableMetricsMode`| If enabled, write stat for run-based stats at the INFO level. Ex: `2017-04-25 20:33:53,869 [ INFO ] [ lib.anatomize.Anatomize ] |-- PARSER STATS - PER RUN --| :: [ PARSER ID: 2 // NAME: fake_apache_logs // READING FROM LOG FILE: /var/log/fake_apache_logs/access_log.log // OFFSET FILE: /opt/inquisition/tmp/2_fake_apache_logs.offset ] :: [ NUM LOGS: 212085 // RUN TIME: 48s // LOGS / SEC: 4418.4375 ]`. This is handy for when performing metrics on Anatomize.py as it writes run-based stats (normally only written at `debug` level) at `info` level so the user can get the stats while not compromising performance (`debug` level writes every log, sometimes multiple times)|
+|**logging**|`enableMetricsMode`| If enabled, write stat for run-based stats at the INFO level. This is handy for when performing metrics on Anatomize.py as it writes run-based stats (normally only written at `debug` level) at `info` level so the user can get the stats while not compromising performance (`debug` level writes every log, sometimes multiple times)|
+|**logging**|`printMatchValues`| Bool specifying whether Anatomize.py should write the values its templates match on to the log or not. This should be disabled if you are parsing sensitive information in your logs or are must abide by various compliance frameworks (e.g. PCI w/ credit card data in the logs).|
 
 ## Log Parsing
 Configurations on what to do while parsing logs can be configured in the `parsing` section.
