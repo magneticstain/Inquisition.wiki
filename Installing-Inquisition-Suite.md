@@ -4,8 +4,8 @@ This guide will walk you through installing Inquisition on both RHEL-based and D
 # Requirements
 # Supported OS's
 Inquisition is supported for use on:
-* CentOS 6 <=
-* Debian 7 <=
+* CentOS 6<=
+* Debian 7<=
 * Ubuntu 14.04<=
 
 ## Required Software
