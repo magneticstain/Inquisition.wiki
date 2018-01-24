@@ -9,15 +9,15 @@ The set of parsed values from the log are then stuck in the redis db for a confi
 # Augur
 Augur is a submodule dedicated to fetching threat into from all OSINT sources. It fetches the data, parses it, and records the data in the Inquisition database after performing matching between user fields and source fields.
 
-# Destiny [WIP]
+# Destiny
 Destiny is another Inquisition module in use, performing the core analytics and learning functions. Destiny serves as a parent function, containing shared-use functions for its submodules: Sage.py and Erudite.py.
 
-## Sage.py [WIP]
-Sage.py is a Destiny.py submodule that performs network threat detection. It utilizes OSINT threat intel fetched by Augur and previously-recorded baseline logs to teach a machine-learning model what a threat on the network Inquisition is running on, looks like.
+## Sage.py
+Sage.py is a Destiny.py submodule that performs network threat detection. It utilizes OSINT threat intel fetched by Augur and previously-recorded baseline logs to teach a machine-learning model what a threat on the network Inquisition is running on, looks like. Currently, it uses an SVM model for determination.
 
 It then analyzes newly-parsed logs to determine whether they match a threat or not, and alerts the user if it does.
 
-## Erudite.py [WIP]
+## Erudite.py
 Erudite.py is another Destiny submodule that acts as an anomaly-detection engine. Erudite.py catalogs known hosts that it's seen logs from before, and alerts on any new sources that it's detected to see if it's something the user expects or not.
 
 Erudite.py also tracks how much data it's seeing from each of its known hosts. If the hosts start sending more of less than it would expect, it alerts the user to an anomaly.
