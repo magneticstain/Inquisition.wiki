@@ -45,7 +45,7 @@ printMatchValues = 0
 |Section|Option|Summary|
 |-------|------|---------------|
 |**logging**|`logFile`| Filename to write application logs to.|
-|**logging**|`logLvl`| Minimum level of logging to write to disk. For example, a setting of 'ERROR' will write logs with a severity level of ERROR and CRITICAL. (DEBUG|INFO|WARNING|ERROR|CRITICAL) (default: INFO)|
+|**logging**|`logLvl`| Minimum level of logging to write to disk. For example, a setting of 'ERROR' will write logs with a severity level of ERROR and CRITICAL. (DEBUG\|INFO\|WARNING\|ERROR\|CRITICAL) (default: INFO)|
 |**logging**|`logFormat`| Formatting of logs being written. More info on formatting syntax can be found in [the documentation for the logging library in Python](https://docs.python.org/3/library/logging.html#logging.Formatter) (default: `%(asctime)s [ %(levelname)s ] [ %(name)s ] %(message)s`|
 |**logging**|`enableMetricsMode`| If enabled, write stat for run-based stats at the INFO level. This is handy for when performing metrics on Anatomize.py as it writes run-based stats (normally only written at `debug` level) at `info` level so the user can get the stats while not compromising performance (`debug` level writes every log, sometimes multiple times)|
 |**logging**|`printMatchValues`| Bool specifying whether Anatomize.py should write the values its templates match on to the log or not. This should be disabled if you are parsing sensitive information in your logs or are must abide by various compliance frameworks (e.g. PCI w/ credit card data in the logs).|
@@ -63,7 +63,7 @@ maxLogsToParse = 0
 |-------|------|---------------|
 |**parsing**|`sleepTime`|amount of time, in seconds, a parser should sleep for between parsing cycles (default: 2)|
 |**parsing**|`numSleepsBetweenStats`|Number of sleeps the parser should go through before printing general stats in log (default: 10)|
-|**parsing**|`logTTL`|How long Anatomize.py should keep any raw log in the log DB for, in seconds (default: 300)|
+|**parsing**|`logTTL`|Amount of time (in seconds) to store logs in the Log DB (default: 300)|
 |**parsing**|`maxLogsToParse`|maximum number of logs any Anatomize.py parser should read in before exiting. If set to `0`, the parser will never stop reading. (default: 0)|
 
 ### State Tracking
