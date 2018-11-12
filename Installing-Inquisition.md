@@ -104,6 +104,8 @@ The rest is up to you.
 ### TLS
 TLS is required as HSTS is enabled within Inquisition. Recommended TLS settings can be seen in the below example config. General instructions on configuring TLS in Apache can be found [on the Apache project's website](https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html).
 
+If a valid, third-party certificate is needed, try (Let's Encrypt)[https://letsencrypt.org/getting-started/].
+
 ### Example Config
 ```apache
 <IfModule mod_ssl.c>
