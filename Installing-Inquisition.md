@@ -23,7 +23,7 @@ OR
 * Redis (latest)
 
 ### Interpreters
-* Python 3+
+* Python 3.4<=
 * PHP 5.4<=
 
 ### Install Required Software
