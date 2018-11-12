@@ -122,7 +122,7 @@ If a valid, third-party certificate is needed, try (Let's Encrypt)[https://letse
             Require all granted
         </Directory>
 
-        LogLevel info
+        LogLevel notice
 
         ErrorLog /var/log/inquisition/web-errors.log
         CustomLog /var/log/inquisition/web-access_log combined
@@ -164,8 +164,10 @@ If a valid, third-party certificate is needed, try (Let's Encrypt)[https://letse
 ## Apache Plugins
 Inquisition currently requires the following Apache plugins enabled to work:
 * `rewrite`
+* `headers`
 
 To enable:
 ```bash
 user@localhost ~ $ sudo a2enmod rewrite
+user@localhost ~ $ sudo a2enmod headers
 ```
