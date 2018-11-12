@@ -13,7 +13,9 @@ Inquisition requires the following software in order to run properly:
 
 ### Applications
 * Apache 2.4<=
+
 OR
+
 * nginx (if preferred over Apache; this guide does not cover setup of this right now however)
 
 ### Databases
