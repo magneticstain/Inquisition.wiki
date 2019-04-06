@@ -173,3 +173,6 @@ To enable:
 user@localhost ~ $ sudo a2enmod rewrite
 user@localhost ~ $ sudo a2enmod headers
 ```
+
+# Conclusion
+At this point, Inquisition should be installed and ready to use. See the [Inquisition User Guide](https://github.com/magneticstain/Inquisition/wiki/Inquisition-User-Guide) for next steps, including how to run Inquisition and configure the application itself.
