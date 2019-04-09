@@ -1,0 +1,2 @@
+# Introduction
+After installing Inquisition, there are a few key tasks that must be completed in order to be able to use Inquisition effectively. This document outlines all of those tasks and how to complete them.
