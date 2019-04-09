@@ -175,4 +175,4 @@ user@localhost ~ $ sudo a2enmod headers
 ```
 
 # Conclusion
-At this point, Inquisition should be installed and ready to use. See the [Inquisition User Guide](https://github.com/magneticstain/Inquisition/wiki/Inquisition-User-Guide) for next steps, including how to run Inquisition and configure the application itself.
+At this point, Inquisition should be installed and ready to use. See the [Getting Started](https://github.com/magneticstain/Inquisition/wiki/Getting-Started) article to find the next steps needed to fully complete the setup of your Inquisition instance. Or, view the [Inquisition User Guide](https://github.com/magneticstain/Inquisition/wiki/Inquisition-User-Guide) for operational usage, including how to run Inquisition and details about it's components.
