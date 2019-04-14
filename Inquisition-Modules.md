@@ -22,8 +22,8 @@ Erudite.py is another Destiny submodule that acts as an anomaly-detection engine
 
 Erudite.py also tracks how much data it's seeing from each of its known hosts. If the hosts start sending more of less than it would expect, it alerts the user to an anomaly.
 
-# Celestial [WIP]
+# Celestial
 Celestial is the web front-end for controlling, monitoring, and managing Inquisition. It allows users to:
-* setup Inquisition for use
 * manage settings and configurations
-* respond to and tune generated alerts
+* view all alerts
+* see easy-to-consume graph breakdowns of application stats
