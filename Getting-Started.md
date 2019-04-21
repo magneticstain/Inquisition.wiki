@@ -66,4 +66,4 @@ Not turning this on will mean that Inquisition has never generated a known-good 
 # Conclusion
 Congratulations - you've now configured your install of Inquisition for use! Ensure that you have no anomalous traffic already running on your network, such as penetration tests, non-regular port scans, etc. Then start the Inquisition service.
 
-For further instructions on starting, stopping, and managing this service, see the [https://github.com/magneticstain/Inquisition/wiki/Inquisition-User-Guide](Inquisition User Guide).
+For further instructions on starting, stopping, and managing this service, see [the user guide](https://github.com/magneticstain/Inquisition/wiki/Inquisition-User-Guide).
