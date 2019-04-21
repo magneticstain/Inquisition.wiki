@@ -63,6 +63,8 @@ One of the first things that you'll want to do on a new install of Inquisition i
 
 Not turning this on will mean that Inquisition has never generated a known-good baseline for your network, and therefore won't be able to determine what a non-threat looks like. This will heavily skew the machine-learning model in use, and will lead to **very** inaccurate results.
 
+It's recommended to run Inquisition in baseline mode for **at least a week**. For best results, run for 2-3 weeks, or a month+ if your situation allows for it. The longer it's ran, the more accurate of a baseline Inquisition will generate for your network, and the more accurate alerts will be.
+
 # Conclusion
 Congratulations - you've now configured your install of Inquisition for use! Ensure that you have no anomalous traffic already running on your network, such as penetration tests, non-regular port scans, etc. Then start the Inquisition service.
 
