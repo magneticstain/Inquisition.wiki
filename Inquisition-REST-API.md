@@ -1,8 +1,8 @@
 # Introduction
 Inquisition comes with a fully-featured REST API, implemented via the Celestial module. The API allows access to:
 * alerts
-* stats (COMING SOON)
-* configurations (COMING SOON)
+* stats
+* configurations
 * auth (COMING SOON)
 
 # Current Version
@@ -48,4 +48,63 @@ GET /api/v1/alerts/?i=10&t=0&a=2017-01-01&b=2018-01-01&h=45.0.0.64&s=0.0.0.0&d=0
 
 ```json
 [{"alert_id":10,"created":"2017-12-16 20:33:26","updated":"2017-12-16 20:33:26","alert_type":0,"host":"45.0.0.64","src_node":"0.0.0.0","dst_node":"0.0.0.0","alert_detail":"Host anomaly detected!","log_data":"{\"http_status_code\": \"200\", \"cache_hit_result\": \"TCP_HIT\", \"timestamp\": \"2005-04-29 05:01:06\", \"host\": \"45.0.0.64\"}"}]
+```
+
+### Stats
+#### Summary
+Allows users to access statistical data on various aspects of Inquisition.
+
+#### Parameters
+| Name | Shorthand | Type | Description |
+|:----:|:---------:|:----:|:-----------:|
+|`type`|`t`|`string`|Type of statistics to show. Available types: `parser`, `template`|
+|`key`|`k`|`string`|Fetch statistical data of specific key in database. E.g. `stats:parser:parser_system_logs`|
+|`name`|`n`|`string`|Fetch specific statistic from give stat records. E.g. `misses`|
+
+#### Example
+Get stats for all parsers:
+```http
+GET /api/v1/stats/?t=parser
+```
+
+```json
+{"status":"success","data_source":"default","data":{"stats:parser:2_fake_apache_logs":{"average_log_size":"0","average_log_length":"0","total_matches":"0","total_logs_processed":"0","average_log_processing_time":"0","total_misses":"0","total_log_processing_failures":"0"},"stats:parser:3_fake_bluecoat_logs":{"average_log_size":"0","average_log_length":"0","total_misses":"0","total_matches":"0","total_logs_processed":"0","average_log_processing_time":"0","total_log_processing_failures":"0"},"stats:parser:4_fake_dragon_ids_alert_logs":{"average_log_size":"0","average_log_length":"0","total_misses":"0","total_matches":"0","total_logs_processed":"0","average_log_processing_time":"0","total_log_processing_failures":"0"},"stats:parser:5_fake_cisco_pix_logs":{"average_log_size":"0","average_log_length":"0","total_matches":"0","total_logs_processed":"0","average_log_processing_time":"0","total_misses":"0","total_log_processing_failures":"0"}}}
+```
+
+Get specific stats:
+```http
+GET /api/v1/stats/?k=2_fake_apache_logs
+```
+
+```json
+{"status":"success","data_source":"default","data":{"stats:parser:2_fake_apache_logs":{"average_log_size":"0","average_log_length":"0","total_matches":"0","total_logs_processed":"0","average_log_processing_time":"0","total_misses":"0","total_log_processing_failures":"0"}}}
+```
+
+Get only match stats for all templates:
+```http
+GET /api/v1/stats/?n=total_matches
+```
+
+```json
+{"status":"success","data_source":"default","data":{"stats:parser:2_fake_apache_logs":{"total_matches":"15720"},"stats:parser:3_fake_bluecoat_logs":{"total_matches":"473"},"stats:parser:4_fake_dragon_ids_alert_logs":{"total_matches":"1990"},"stats:parser:5_fake_cisco_pix_logs":{"total_matches":"28445"}}}
+```
+
+### Tuning
+#### Summary
+Allows users to fetch and modify application configurations within Inquisition.
+
+IN PROGRESS
+
+#### Parameters
+| Name | Shorthand | Type | Description |
+|:----:|:---------:|:----:|:-----------:|
+|||||
+
+#### Example
+```http
+GET /api/v1/tuning/
+```
+
+```json
+
 ```
