@@ -59,7 +59,7 @@ Allows users to access statistical data on various aspects of Inquisition.
 |:----:|:---------:|:----:|:-----------:|
 |`type`|`t`|`string`|Type of statistics to show. Available types: `parser`, `template`|
 |`key`|`k`|`string`|Fetch statistical data of specific key in database. E.g. `stats:parser:parser_system_logs`|
-|`name`|`n`|`string`|Fetch specific statistic from give stat records. E.g. `misses`|
+|`name`|`n`|`string`|Fetch specific statistic from give stat records. E.g. `total_misses`, `avg_log_length`|
 
 #### Example
 Get stats for all parsers:
