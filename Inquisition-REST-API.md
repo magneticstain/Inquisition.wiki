@@ -99,8 +99,8 @@ Allows users to fetch and modify application configurations and settings within 
 |`type`|`t`|`str`|Type of tuning data to query for. Available types: `all`,`cfg`,`parser`,`template`,`regex`,`field`,`field_type`,`ioc_source`,`ioc_field_mapping`,`parser_template_mapping`,`known_host`|
 |`section`|`s`|`str`|Section of configuration file to query|
 |`id`|`i`|`int`|ID of specific configuration item to query|
-|`key`|`k`|`dict`|Key(s) for configuration or db item to query|
-|`val`|`v`|`dict`|Value(s) associated with above keys for configuration/db item to query|
+|`key`|`k`|`str` or `dict`|Key(s) for configuration or db item to query|
+|`val`|`v`|`str` or `dict`|Value(s) associated with above keys for configuration/db item to query|
 
 #### Example
 ```http
@@ -108,7 +108,7 @@ GET /api/v1/tuning/
 ```
 
 ```json
-
+{"status":"success","data_source":"default","data":{"available_types":["all","cfg","parser","template","regex","field","field_type","ioc_source","ioc_field_mapping","parser_template_mapping","known_host"],"id_field_names":["parser_id","template_id","field_id","source_id","mapping_id","host_id"],"current_cfg":{"debug":{"sentry_api_key":"<REDACTED>"},"mysql_database":{"db_user":"inquisition","db_pass":"<REDACTED>","db_host":"127.0.0.1","db_port":"3306","db_name":"inquisition"},"log_database":{"host":"127.0.0.1","port":"6379"},"logging":{"logFile":"\/var\/log\/inquisition\/app.log","logLvl":"INFO","logFormat":"%(asctime)s [ %(levelname)s ] [ %(name)s ] %(message)s","enableMetricsMode":"0","printMatchValues":"1","verbose":"0"},"parsing":{"sleepTime":"2","numSleepsBetweenStats":"10","logTTL":"300","maxLogsToParse":"0"},"state_tracking":{"enableHazyStateTracking":"0","stateTrackingWaitNumLogs":"5"},"stats":{"keepPersistentStats":"1"},"learning":{"enableBaselineMode":"0","networkThreatDetectionSleepTime":"15","anomalyDetectionSleepTime":"5"},"alerting":{"maxTrafficNodeStdDev":"1.0"},"intel":{"sleepTime":"3600"},"caching":{"alert_expiration":"60","stat_expiration":"45","tuning_config_expiration":"0"}}}}
 ```
 
 ##### Get all config data
