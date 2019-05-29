@@ -57,9 +57,9 @@ Allows users to access statistical data on various aspects of Inquisition.
 #### Parameters
 | Name | Shorthand | Type | Description |
 |:----:|:---------:|:----:|:-----------:|
-|`type`|`t`|`string`|Type of statistics to show. Available types: `parser`, `template`|
-|`key`|`k`|`string`|Fetch statistical data of specific key in database. E.g. `stats:parser:parser_system_logs`|
-|`name`|`n`|`string`|Fetch specific statistic from give stat records. E.g. `total_misses`, `avg_log_length`|
+|`type`|`t`|`str`|Type of statistics to show. Available types: `parser`, `template`|
+|`key`|`k`|`str`|Fetch statistical data of specific key in database. E.g. `stats:parser:parser_system_logs`|
+|`name`|`n`|`str`|Fetch specific statistic from give stat records. E.g. `total_misses`, `avg_log_length`|
 
 #### Example
 Get stats for all parsers:
@@ -91,14 +91,16 @@ GET /api/v1/stats/?n=total_matches
 
 ### Tuning
 #### Summary
-Allows users to fetch and modify application configurations within Inquisition.
-
-IN PROGRESS
+Allows users to fetch and modify application configurations and settings within Inquisition.
 
 #### Parameters
 | Name | Shorthand | Type | Description |
 |:----:|:---------:|:----:|:-----------:|
-|||||
+|`type`|`t`|`str`|Type of tuning data to query for. Available types: `all`,`cfg`,`parser`,`template`,`regex`,`field`,`field_type`,`ioc_source`,`ioc_field_mapping`,`parser_template_mapping`,`known_host`|
+|`section`|`s`|`str`|Section of configuration file to query|
+|`id`|`i`|`int`|ID of specific configuration item to query|
+|`key`|`k`|`dict`|Key(s) for configuration or db item to query|
+|`val`|`v`|`dict`|Value(s) associated with above keys for configuration/db item to query|
 
 #### Example
 ```http
@@ -107,4 +109,65 @@ GET /api/v1/tuning/
 
 ```json
 
+```
+
+##### Get all config data
+```http
+GET /api/v1/tuning/?t=cfg
+```
+
+```json
+{"status":"success","data_source":"default","data":{"debug":{"sentry_api_key":"<REDACTED>"},"mysql_database":{"db_user":"inquisition","db_pass":"<REDACTED>","db_host":"127.0.0.1","db_port":"3306","db_name":"inquisition"},"log_database":{"host":"127.0.0.1","port":"6379"},"logging":{"logFile":"\/var\/log\/inquisition\/app.log","logLvl":"INFO","logFormat":"%(asctime)s [ %(levelname)s ] [ %(name)s ] %(message)s","enableMetricsMode":"0","printMatchValues":"1","verbose":"0"},"parsing":{"sleepTime":"2","numSleepsBetweenStats":"10","logTTL":"300","maxLogsToParse":"0"},"state_tracking":{"enableHazyStateTracking":"0","stateTrackingWaitNumLogs":"5"},"stats":{"keepPersistentStats":"1"},"learning":{"enableBaselineMode":"0","networkThreatDetectionSleepTime":"15","anomalyDetectionSleepTime":"5"},"alerting":{"maxTrafficNodeStdDev":"1.0"},"intel":{"sleepTime":"3600"},"caching":{"alert_expiration":"60","stat_expiration":"45","tuning_config_expiration":"0"}}}
+```
+
+##### Get all config data in certain section
+```http
+GET /api/v1/tuning/?t=cfg&s=logging
+```
+
+```json
+{"status":"success","data_source":"default","data":{"logFile":"\/var\/log\/inquisition\/app.log","logLvl":"INFO","logFormat":"%(asctime)s [ %(levelname)s ] [ %(name)s ] %(message)s","enableMetricsMode":"0","printMatchValues":"1","verbose":"0"}}
+```
+
+##### Get all fields
+```http
+GET /api/v1/tuning/?t=field
+```
+
+```json
+{"status":"success","data_source":"default","data":[{"field_id":1,"field_name":"timestamp","updated":"2017-11-12 15:05:41","created":"2017-05-03 19:31:07","field_type":null},{"field_id":2,"field_name":"src_ip","updated":"2017-10-21 18:50:52","created":"2017-05-03 19:31:07","field_type":2}]}
+```
+
+##### Query for parser w/ ID 2
+```http
+GET /api/v1/tuning/?t=parser&i=2
+```
+
+```json
+{"status":"success","data_source":"default","data":[{"parser_id":2,"parser_name":"fake_apache_logs","parser_log":"\/var\/log\/inquisition\/test_logs\/apache_access.log","created":"2017-05-03 19:30:00","updated":"2017-05-04 17:42:51","status":1}]}
+```
+
+##### Create new IOC source
+```http
+PUT /api/v1/tuning/
+
+t=ioc_source
+k={"fields":["source_type","source_name","endpoint"]}
+v={"values":["http","test_ioc_src","http://test.carlso.net/endpoint/"]}
+```
+
+```json
+{"status":"success","data_source":"default","data":{"id":"1"}}
+```
+
+##### Delete template w/ ID 5
+```http
+DELETE /api/v1/tuning/
+
+t=template
+i=5
+```
+
+```json
+{"status":"success","data_source":"default","data":true}
 ```
